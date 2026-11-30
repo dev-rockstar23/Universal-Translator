@@ -1,74 +1,38 @@
 # UniversalTranslator
 
-A cross-platform live translation system: capture eligible device audio, auto-detect the spoken language, transcribe in real time, translate to the user's chosen language, and render synchronized subtitles.
+![Logo](assets/logo.png)
 
-## Architecture
+A live translation system that captures audio, detects your language, and displays synchronized subtitles on your screen.
 
-```
-UniversalTranslator/
-├── apps/
-│   ├── android/          # Kotlin + Jetpack Compose (primary: floating overlay)
-│   └── ios/              # SwiftUI (microphone, ReplayKit, in-app)
-├── backend/              # Python 3.12 + FastAPI + WebSocket
-│   ├── app/              # API, auth, sessions, audio, speech, translation
-│   ├── providers/        # SpeechProvider, TranslationProvider abstractions
-│   └── tests/
-├── infrastructure/       # Docker, deployment, monitoring
-└── docs/                 # Architecture, API, database, development guides
-```
+## 🚀 Quick Download
 
-## Current Status
+**Latest Release: v1.0.0**
 
-See [STATUS.md](STATUS.md) for honest build state.
+| Platform | Download |
+|----------|----------|
+| **Android (APK)** | [📥 Download app-debug.apk](https://github.com/dev-rockstar23/Universal-Translator/releases/download/v1.0.0/app-debug.apk) |
 
-## Quick Start (Windows)
+> **Note**: This is a testing build. Enable "Install unknown apps" in Android Settings to install.
 
-### Backend
-```powershell
-cd backend
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-# Edit .env with your settings
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-Test: http://127.0.0.1:8000/health
+## 📱 How to Use
 
-### Android
-Open `apps/android` in Android Studio. Allow Gradle sync, then:
-```powershell
-cd apps/android
-gradle assembleDebug
-```
-APK: `app/build/outputs/apk/debug/app-debug.apk`
+### 1. Install
+Download and open the APK file above on your Android device. Enable "Install unknown apps" if prompted.
 
-### iOS
-Requires macOS + Xcode. Open `apps/ios/UniversalTranslator.xcodeproj` (to be generated).
+### 2. Configure Settings
+1. Open the **UniversalTranslator** app.
+2. Tap the **Settings** (gear ⚙️) icon.
+3. Enter the **Backend URL** and **Auth Token** (provided by your service).
+4. Choose your **Target Language** (from 68 available options).
+5. Tap **Save Settings**.
 
-## Environment
+### 3. Translate
+1. Tap the **microphone button** on your screen.
+2. Speak or play audio.
+3. Your translation will appear as a floating subtitle overlay.
 
-- **Dev**: Windows 11, Android Studio, Python 3.12+
-- **iOS Build**: macOS + Xcode (not available on this machine)
-- **Cloud**: Google Cloud Speech-to-Text + Translation (optional; fake providers for dev)
+## 🌐 68 Supported Languages
+UniversalTranslator supports **68 languages** including English, Japanese, Korean, Chinese, Spanish, French, German, Hindi, Arabic, and many more, with automatic language detection.
 
-## Product Name
-
-Working name: `UniversalTranslator`  
-Public brand candidate: `LINGUORA`
-
-## Phases
-
-| Phase | Focus | Gate |
-|-------|-------|------|
-| 0 | Baseline: repo builds, CI green | Green CI |
-| 1 | Backend streaming pipeline | pytest + integration test |
-| 2 | Android capture pipeline | Audio frames reach backend |
-| 3 | Android subtitle overlay + UX | Milestone 1 works on device |
-| 4 | Accounts, history, privacy | Auth + history working |
-| 5 | iOS (SwiftUI) | Xcode project compiles |
-| 6 | Hardening + release | Signed builds + monitoring |
-
-## License
-
-MIT (or your choice)
+## 📞 Support
+If you need help, please open an issue on [GitHub](https://github.com/dev-rockstar23/Universal-Translator/issues).
