@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">UniversalTranslator</string>
+    <string name="notification_channel_name">Audio Capture</string>
+    <string name="notification_channel_description">Capturing system audio for translation</string>
+    <string name="permission_rationale_microphone">Microphone access is required to capture audio for translation.</string>
+    <string name="permission_rationale_media_projection">Media projection is required to capture system audio for translation.</string>
+    <string name="permission_rationale_overlay">Overlay permission is required to display floating subtitles over other apps.</string>
+    <string name="permission_rationale_notifications">Notifications are required to show the active capture session.</string>
+    <string name="overlay_service_name">Subtitle Overlay</string>
+    <string name="overlay_service_description">Displaying translated subtitles</string>
+</resources>

@@ -1,0 +1,63 @@
+# Build outputs
+*.apk
+*.aar
+*.war
+
+# Gradle
+.gradle
+build/
+.gradle-local/
+gradle.properties
+gradle-wrapper.jar
+*.gradle.kts.d/
+.kotlin/
+
+# Android
+*.iml
+local.properties
+*.apk
+*.ap_
+*.dex
+*.class
+*.o
+*.so
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node
+node_modules/
+*.log
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.env
+.venv
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Fly.io
+fly.toml.local
+
+# Test outputs
+test-results/
+coverage/
+htmlcov/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
